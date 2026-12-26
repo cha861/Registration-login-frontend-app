@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 820" width="600" height="820" role="img" aria-label="Serene sunlit terraced hills overlooking a calm sage-green valley with a traveler in a warm amber jacket">
+  <defs>
+    <!-- Sky & ambient light -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#e3eee0"/>
+      <stop offset="38%" stop-color="#cee0c6"/>
+      <stop offset="72%" stop-color="#b7cfb0"/>
+      <stop offset="100%" stop-color="#96b48e"/>
+    </linearGradient>
+
+    <radialGradient id="sunGlow" cx="0.18" cy="0.12" r="0.65">
+      <stop offset="0%" stop-color="#fffdf4" stop-opacity="0.92"/>
+      <stop offset="35%" stop-color="#f2f6e5" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#d7e6cf" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Sunbeam shafts -->
+    <linearGradient id="beam1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="65%" stop-color="#f8fbf2" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#f8fbf2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beam2" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Hills -->
+    <linearGradient id="hillFar" x1="0.2" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#a8c0a0"/>
+      <stop offset="100%" stop-color="#84a37d"/>
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#8ead82"/>
+      <stop offset="55%" stop-color="#6c8f63"/>
+      <stop offset="100%" stop-color="#4e7147"/>
+    </linearGradient>
+    <linearGradient id="hillNear" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#5d8452"/>
+      <stop offset="60%" stop-color="#3c6236"/>
+      <stop offset="100%" stop-color="#274623"/>
+    </linearGradient>
+
+    <!-- Winding sunlit water -->
+    <linearGradient id="water" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#eaf3e4"/>
+      <stop offset="40%" stop-color="#cde0c7"/>
+      <stop offset="78%" stop-color="#7fa476"/>
+      <stop offset="100%" stop-color="#456b3e"/>
+    </linearGradient>
+
+    <!-- Stone terrace pathway -->
+    <linearGradient id="pathMain" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#f7f4e9"/>
+      <stop offset="50%" stop-color="#e9e2ce"/>
+      <stop offset="100%" stop-color="#c9bfa5"/>
+    </linearGradient>
+    <linearGradient id="pathEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b4ab91"/>
+      <stop offset="100%" stop-color="#6f7a5e"/>
+    </linearGradient>
+
+    <!-- Warm amber focal figure -->
+    <linearGradient id="coat" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#ffc257"/>
+      <stop offset="48%" stop-color="#f29f2e"/>
+      <stop offset="100%" stop-color="#d67818"/>
+    </linearGradient>
+    <linearGradient id="coatLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe19e"/>
+      <stop offset="100%" stop-color="#f6ac3b"/>
+    </linearGradient>
+    <linearGradient id="scarf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff4d6"/>
+      <stop offset="100%" stop-color="#f3cb7d"/>
+    </linearGradient>
+    <linearGradient id="trousers" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#354634"/>
+      <stop offset="100%" stop-color="#1e2b1d"/>
+    </linearGradient>
+
+    <!-- Foliage accents -->
+    <linearGradient id="leafDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#48713f"/>
+      <stop offset="100%" stop-color="#22401f"/>
+    </linearGradient>
+    <linearGradient id="leafMid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#769d69"/>
+      <stop offset="100%" stop-color="#3d6336"/>
+    </linearGradient>
+
+    <!-- Subtle gouache grain -->
+    <filter id="paperGrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.16
+        0 0 0 0 0.24
+        0 0 0 0 0.14
+        0 0 0 0.055 0" in="noise" result="tintedNoise"/>
+      <feBlend in="SourceGraphic" in2="tintedNoise" mode="multiply"/>
+    </filter>
+
+    <clipPath id="frame">
+      <rect width="600" height="820"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)" filter="url(#paperGrain)">
+    <!-- Sky base -->
+    <rect width="600" height="820" fill="url(#sky)"/>
+    <rect width="600" height="820" fill="url(#sunGlow)"/>
+
+    <!-- Distant soft clouds -->
+    <path d="M295 148c18-16 48-22 72-12 16-24 58-28 84-10 20-8 46-4 62 12 24 0 46 10 54 24H268c6-10 15-14 27-14z" fill="#f7faf3" opacity="0.58"/>
+    <path d="M40 218c18-12 44-12 64-2 18-16 52-14 70 4 18-6 40-2 52 10H18c4-6 12-10 22-12z" fill="#f5f9ef" opacity="0.45"/>
+
+    <!-- Warm morning sun disk -->
+    <circle cx="106" cy="112" r="54" fill="#fffdf2" opacity="0.72"/>
+    <circle cx="106" cy="112" r="88" fill="#fffbe8" opacity="0.22"/>
+
+    <!-- Diagonal sunbeams -->
+    <polygon points="-20,0 138,0 480,540 210,560" fill="url(#beam1)"/>
+    <polygon points="150,0 265,0 620,440 460,490" fill="url(#beam2)"/>
+    <polygon points="-40,80 65,40 310,600 95,600" fill="url(#beam2)"/>
+
+    <!-- Far mountain ridge -->
+    <path d="M0 326 C110 265 210 245 312 276 C418 308 498 250 600 268 L600 560 L0 560 Z" fill="url(#hillFar)"/>
+    <path d="M0 330 C110 272 212 254 310 282 C360 296 405 294 452 280 C395 322 255 344 0 365 Z" fill="#dbe8d4" opacity="0.28"/>
+
+    <!-- Mid rolling hills -->
+    <path d="M0 398 C108 358 214 332 332 362 C448 392 520 338 600 356 L600 660 L0 660 Z" fill="url(#hillMid)"/>
+
+    <!-- Subtle terraced contour bands -->
+    <path d="M24 416 C140 374 260 364 388 400 C476 424 548 396 600 384" fill="none" stroke="#c8dbc0" stroke-width="2" opacity="0.45"/>
+    <path d="M0 458 C126 420 268 410 412 444 C500 464 556 442 600 432" fill="none" stroke="#dce9d4" stroke-width="1.6" opacity="0.34"/>
+
+    <!-- Distant slender trees along middle ridge -->
+    <g fill="#5b7e52" opacity="0.82">
+      <ellipse cx="478" cy="340" rx="18" ry="26"/>
+      <ellipse cx="504" cy="348" rx="14" ry="21"/>
+      <ellipse cx="454" cy="350" rx="12" ry="18"/>
+      <ellipse cx="546" cy="336" rx="22" ry="30"/>
+      <rect x="476" y="362" width="4" height="16" fill="#415f3a"/>
+      <rect x="544" y="360" width="4" height="18" fill="#415f3a"/>
+    </g>
+    <g fill="#739567" opacity="0.65">
+      <ellipse cx="86" cy="348" rx="15" ry="22"/>
+      <ellipse cx="64" cy="356" rx="12" ry="17"/>
+      <ellipse cx="110" cy="356" rx="10" ry="15"/>
+    </g>
+
+    <!-- Winding sunlit pond / valley river -->
+    <path d="M0 538 C115 510 198 486 248 456 C296 428 320 420 356 416 C322 436 300 456 292 480 C282 512 368 538 458 564 C524 584 568 612 600 648 L600 820 L0 820 Z" fill="url(#water)"/>
+
+    <!-- Sunlit water ripples -->
+    <g fill="none" stroke="#ffffff" stroke-linecap="round" opacity="0.58">
+      <path d="M238 470 C268 466 290 462 308 458" stroke-width="2.2"/>
+      <path d="M180 502 C228 494 276 490 318 496" stroke-width="2.5"/>
+      <path d="M98 536 C168 524 238 522 306 534" stroke-width="2.2" opacity="0.48"/>
+      <path d="M352 552 C406 556 456 570 506 592" stroke-width="2" opacity="0.42"/>
+      <path d="M402 588 C452 598 496 616 536 640" stroke-width="1.8" opacity="0.34"/>
+    </g>
+
+    <!-- Distant small arched reflection highlight -->
+    <ellipse cx="268" cy="442" rx="34" ry="8" fill="#ffffff" opacity="0.32"/>
+
+    <!-- Foreground sweeping sage hill -->
+    <path d="M0 546 C94 566 196 596 292 642 C376 682 478 730 600 742 L600 820 L0 820 Z" fill="url(#hillNear)"/>
+
+    <!-- Second sweeping sunlit grass bank -->
+    <path d="M0 578 C118 602 222 634 328 692 C398 730 482 778 588 820 L0 820 Z" fill="#2e522a" opacity="0.76"/>
+
+    <!-- Curved warm stone overlook terrace / pathway -->
+    <path d="M-10 618 C112 606 236 626 342 686 C386 710 412 738 418 764 L334 794 C264 734 156 688 -10 682 Z" fill="url(#pathMain)"/>
+    <!-- Terrace edge thickness -->
+    <path d="M-10 682 C156 688 264 734 334 794 L418 764 L418 776 L332 808 C258 748 150 702 -10 698 Z" fill="url(#pathEdge)"/>
+    <!-- Stone paving joints -->
+    <g stroke="#d4cab0" stroke-width="1.6" fill="none" opacity="0.8">
+      <path d="M40 618 C46 644 48 666 44 684"/>
+      <path d="M122 618 C130 644 132 670 124 694"/>
+      <path d="M206 632 C210 658 206 686 194 714"/>
+      <path d="M286 660 C284 688 274 714 258 740"/>
+      <path d="M350 698 C344 726 330 752 308 774"/>
+    </g>
+
+    <!-- Soft warm shadow cast by the traveler onto the stone path -->
+    <ellipse cx="268" cy="674" rx="54" ry="12" transform="rotate(14 268 674)" fill="#8e886f" opacity="0.38"/>
+
+    <!-- Peaceful traveler viewed slightly from behind in warm amber linen coat -->
+    <g id="traveler" transform="translate(216 368)">
+      <!-- Subtle sunlit rim behind shoulder -->
+      <path d="M32 106 C18 118 8 150 8 192 L22 204 L26 150 Z" fill="#fff2ce" opacity="0.5"/>
+
+      <!-- Legs / dark olive trousers -->
+      <path d="M52 214 L78 214 L82 296 L64 298 L58 242 L48 296 L32 295 Z" fill="url(#trousers)"/>
+      <!-- Boots -->
+      <path d="M31 292 L50 293 L52 304 L24 303 C23 297 26 293 31 292 Z" fill="#231f1b"/>
+      <path d="M62 293 L83 292 L92 301 L61 304 Z" fill="#231f1b"/>
+
+      <!-- Left sleeve holding a subtle folded journal / tote strap -->
+      <path d="M36 108 C18 122 8 156 10 198 C16 202 28 202 36 196 C40 166 44 146 52 132 Z" fill="url(#coatLight)"/>
+      <!-- Right relaxed sleeve -->
+      <path d="M90 108 C108 122 120 156 118 196 C110 202 98 202 90 196 C88 168 84 148 76 132 Z" fill="url(#coat)"/>
+      <!-- Hands -->
+      <ellipse cx="22" cy="204" rx="7" ry="8" fill="#ebc0a0"/>
+      <ellipse cx="106" cy="202" rx="7" ry="8" fill="#e0b08d"/>
+
+      <!-- Cream canvas tote slung loosely at side -->
+      <path d="M38 114 L26 196" stroke="#c59457" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M12 198 L40 196 L44 238 C30 242 18 242 8 236 Z" fill="#f7f1e3" stroke="#ddd2ba" stroke-width="1"/>
+      <path d="M16 208 C24 212 32 212 38 208" fill="none" stroke="#c9bfa5" stroke-width="1.2"/>
+
+      <!-- Flowing warm amber linen coat body -->
+      <path d="M38 104 C50 96 78 96 90 104 C98 134 108 186 110 228 C84 242 42 242 20 226 C24 184 30 134 38 104 Z" fill="url(#coat)"/>
+      <!-- Sunlit coat fold highlights -->
+      <path d="M40 106 C50 100 62 100 64 106 C58 144 50 192 48 232 C38 232 28 228 22 224 C26 184 32 138 40 106 Z" fill="url(#coatLight)" opacity="0.62"/>
+      <!-- Crisp gouache back pleat -->
+      <path d="M68 118 C72 156 72 194 68 234" fill="none" stroke="#bf6412" stroke-width="1.8" opacity="0.45"/>
+      <path d="M84 128 C90 162 94 196 94 228" fill="none" stroke="#b95e10" stroke-width="1.5" opacity="0.35"/>
+
+      <!-- Soft cream collar / light scarf -->
+      <path d="M44 96 C54 88 74 88 84 96 C82 108 74 114 64 114 C54 114 46 108 44 96 Z" fill="url(#scarf)"/>
+      <path d="M72 108 C80 120 84 134 84 148 L74 142 C72 130 68 120 62 112 Z" fill="#f6d899" opacity="0.92"/>
+
+      <!-- Neck -->
+      <path d="M55 76 L73 76 L74 96 C68 100 60 100 54 96 Z" fill="#e6b797"/>
+      <!-- Subtle shadow on right side of neck -->
+      <path d="M66 76 L73 76 L74 96 L65 98 Z" fill="#cf9877" opacity="0.5"/>
+
+      <!-- Head viewed three-quarters from behind -->
+      <ellipse cx="64" cy="56" rx="22" ry="25" fill="#ecc0a1"/>
+      <!-- Subtle ear -->
+      <ellipse cx="83" cy="60" rx="4" ry="6" fill="#dfb08f"/>
+      <!-- Dark espresso hair silhouette -->
+      <path d="M42 58 C40 34 52 24 68 26 C84 28 90 42 86 58 C82 48 76 46 68 50 C58 56 50 64 46 72 C43 68 42 63 42 58 Z" fill="#2c241f"/>
+      <!-- Sunlit warm rim highlight on hair -->
+      <path d="M45 48 C46 34 55 27 68 28 C58 31 50 38 47 50 Z" fill="#6b513e" opacity="0.65"/>
+    </g>
+
+    <!-- Soft floating golden dust motes in the sunbeams -->
+    <g fill="#fff8dd" opacity="0.72">
+      <circle cx="152" cy="184" r="3"/>
+      <circle cx="204" cy="242" r="2"/>
+      <circle cx="132" cy="316" r="2.5"/>
+      <circle cx="288" cy="196" r="2"/>
+      <circle cx="342" cy="264" r="2.5"/>
+      <circle cx="176" cy="396" r="2"/>
+    </g>
+
+    <!-- Foreground botanical leaf sprigs framing bottom-left corner -->
+    <g transform="translate(-14 660)">
+      <path d="M0 156 C22 108 54 68 106 38" fill="none" stroke="#1e3c1b" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M22 126 C2 106 2 76 22 64 C38 78 36 106 22 126 Z" fill="url(#leafDark)"/>
+      <path d="M46 96 C26 70 30 38 52 28 C66 46 64 76 46 96 Z" fill="url(#leafMid)"/>
+      <path d="M74 68 C58 42 64 12 88 2 C100 22 94 50 74 68 Z" fill="url(#leafDark)"/>
+      <path d="M50 106 C76 92 108 98 122 118 C98 128 68 122 50 106 Z" fill="url(#leafMid)"/>
+      <path d="M24 134 C52 124 84 132 102 152 C74 162 44 154 24 134 Z" fill="url(#leafDark)"/>
+    </g>
+
+    <!-- Subtle eucalyptus sprig sweeping in from top-right edge -->
+    <g transform="translate(520 -18) rotate(22)">
+      <path d="M74 0 C54 56 38 118 28 192" fill="none" stroke="#628459" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>
+      <ellipse cx="44" cy="48" rx="18" ry="11" transform="rotate(-32 44 48)" fill="#94b58b" opacity="0.72"/>
+      <ellipse cx="64" cy="78" rx="17" ry="10" transform="rotate(28 64 78)" fill="#7da073" opacity="0.68"/>
+      <ellipse cx="28" cy="108" rx="16" ry="10" transform="rotate(-24 28 108)" fill="#9ab991" opacity="0.65"/>
+      <ellipse cx="48" cy="142" rx="15" ry="9" transform="rotate(30 48 142)" fill="#74976a" opacity="0.62"/>
+      <ellipse cx="20" cy="166" rx="12" ry="8" transform="rotate(-18 20 166)" fill="#8ead84" opacity="0.58"/>
+    </g>
+
+    <!-- Tiny birds in distance for serene depth -->
+    <g fill="none" stroke="#4f6c49" stroke-width="1.6" stroke-linecap="round" opacity="0.55">
+      <path d="M358 198 C362 192 368 192 372 198 C376 192 382 192 386 198"/>
+      <path d="M396 218 C399 214 404 214 407 218 C410 214 415 214 418 218"/>
+    </g>
+  </g>
+</svg>
