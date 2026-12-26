@@ -3,7 +3,11 @@
 
   const USERS_KEY = "solace_users_v1";
   const SESSION_KEY = "solace_session_v1";
+  const TOKEN_KEY = "solace_token_v1";
   const PREFILL_KEY = "solace_prefill_user";
+  const USE_BACKEND =
+    window.location.protocol === "http:" ||
+    window.location.protocol === "https:";
 
   const CHECK_ICON = `
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -36,12 +40,38 @@
     }
   }
 
-  function setSession(user) {
+  function setSession(user, token = null) {
     if (user) {
       localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+      if (token) localStorage.setItem(TOKEN_KEY, token);
     } else {
       localStorage.removeItem(SESSION_KEY);
+      localStorage.removeItem(TOKEN_KEY);
     }
+  }
+
+  function getToken() {
+    return localStorage.getItem(TOKEN_KEY);
+  }
+
+  async function apiRequest(method, path, body = null) {
+    const headers = {};
+    const token = getToken();
+    if (body !== null) headers["Content-Type"] = "application/json";
+    if (token) headers["Authorization"] = `Bearer ${token}`;
+
+    const response = await fetch(path, {
+      method,
+      headers,
+      body: body !== null ? JSON.stringify(body) : undefined,
+    });
+    let data = {};
+    try {
+      data = await response.json();
+    } catch {
+      data = {};
+    }
+    return { ok: response.ok, status: response.status, data };
   }
 
   /* Toast Helper */
@@ -128,6 +158,7 @@
     if (!input) return;
     input.value = "";
     input.focus();
+    delete field.dataset.serverInvalid;
     setFieldState(field.dataset.field, "neutral");
     if (input.id === "signup-password") updateStrengthUI("");
   });
@@ -159,8 +190,9 @@
         "Pick up right where you left off with a calm, distraction-free workspace.";
     } else if (mode === "welcome") {
       storyTitle.innerHTML = "Your Calm Space<br>Is Ready";
-      storyCopy.textContent =
-        "Everything is synced locally in your browser. Take things one calm step at a time.";
+      storyCopy.textContent = USE_BACKEND
+        ? "Signed in securely via the Python backend and SQLite database."
+        : "Everything is synced locally in your browser. Take things one calm step at a time.";
     } else {
       storyTitle.innerHTML = "Calm Space for<br>Everyday Clarity";
       storyCopy.textContent =
@@ -237,7 +269,14 @@
   /* Logout button */
   const logoutBtn = document.getElementById("logout-btn");
   if (logoutBtn) {
-    logoutBtn.addEventListener("click", () => {
+    logoutBtn.addEventListener("click", async () => {
+      if (USE_BACKEND && getToken()) {
+        try {
+          await apiRequest("POST", "/api/logout");
+        } catch {
+          // Clear local session state even if server is temporarily unreachable
+        }
+      }
       setSession(null);
       showToast("You have logged out.");
       if (viewLogin) {
@@ -275,10 +314,12 @@
       if (!/^[A-Za-z0-9._-]+$/.test(val)) {
         return { ok: false, msg: "Use letters, numbers, dots, hyphens, or underscores." };
       }
-      const exists = readUsers().some(
-        (u) => u.username.toLowerCase() === val.toLowerCase()
-      );
-      if (exists) return { ok: false, msg: "That username is already taken." };
+      if (!USE_BACKEND) {
+        const exists = readUsers().some(
+          (u) => u.username.toLowerCase() === val.toLowerCase()
+        );
+        if (exists) return { ok: false, msg: "That username is already taken." };
+      }
       return { ok: true };
     },
     signupGmail(raw) {
@@ -288,8 +329,10 @@
       if (!gmailPattern.test(val)) {
         return { ok: false, msg: "Please enter a valid @gmail.com address." };
       }
-      const exists = readUsers().some((u) => u.gmail.toLowerCase() === val);
-      if (exists) return { ok: false, msg: "This Gmail is already registered." };
+      if (!USE_BACKEND) {
+        const exists = readUsers().some((u) => u.gmail.toLowerCase() === val);
+        if (exists) return { ok: false, msg: "This Gmail is already registered." };
+      }
       return { ok: true };
     },
     signupPhone(raw) {
@@ -336,11 +379,15 @@
     const bindLive = (el, fieldId, checkFn) => {
       el.addEventListener("blur", () => {
         if (!el.value.trim()) return;
+        const field = document.querySelector(`[data-field="${fieldId}"]`);
+        if (field && field.dataset.serverInvalid === "true") return;
         const res = checkFn();
         setFieldState(fieldId, res.ok ? "valid" : "invalid", res.msg);
       });
       el.addEventListener("input", () => {
         const field = document.querySelector(`[data-field="${fieldId}"]`);
+        if (!field) return;
+        delete field.dataset.serverInvalid;
         if (field.classList.contains("is-invalid") || field.classList.contains("is-valid")) {
           const res = checkFn();
           setFieldState(fieldId, res.ok ? "valid" : "invalid", res.msg);
@@ -366,7 +413,7 @@
       pEl.value = pEl.value.replace(/[^\d\s()-]/g, "");
     });
 
-    signupForm.addEventListener("submit", (e) => {
+    signupForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const checks = [
         ["signup-username", validators.signupUsername(uEl.value), uEl],
@@ -391,19 +438,16 @@
       submitBtn.classList.add("is-loading");
       submitBtn.disabled = true;
 
-      setTimeout(() => {
-        const users = readUsers();
-        const newUser = {
-          username: uEl.value.trim(),
-          gmail: gEl.value.trim().toLowerCase(),
-          phone: `${cEl.value} ${pEl.value.trim()}`,
-          password: pwEl.value,
-          createdAt: new Date().toISOString(),
-        };
-        users.push(newUser);
-        saveUsers(users);
-        sessionStorage.setItem(PREFILL_KEY, newUser.username);
+      const fieldMap = {
+        username: ["signup-username", uEl],
+        gmail: ["signup-gmail", gEl],
+        phone: ["signup-phone", pEl],
+        password: ["signup-password", pwEl],
+        confirmPassword: ["signup-confirm", cfEl],
+      };
 
+      const finishSuccess = (username) => {
+        sessionStorage.setItem(PREFILL_KEY, username);
         submitBtn.classList.remove("is-loading");
         submitBtn.disabled = false;
         signupForm.reset();
@@ -419,6 +463,54 @@
             window.location.href = "login.html";
           }
         }, 420);
+      };
+
+      if (USE_BACKEND) {
+        try {
+          const { ok, data } = await apiRequest("POST", "/api/register", {
+            username: uEl.value.trim(),
+            gmail: gEl.value.trim().toLowerCase(),
+            countryCode: cEl.value,
+            phone: pEl.value.trim(),
+            password: pwEl.value,
+            confirmPassword: cfEl.value,
+          });
+          if (!ok) {
+            submitBtn.classList.remove("is-loading");
+            submitBtn.disabled = false;
+            const mapped = data.field ? fieldMap[data.field] : null;
+            if (mapped) {
+              const targetField = document.querySelector(`[data-field="${mapped[0]}"]`);
+              if (targetField) targetField.dataset.serverInvalid = "true";
+              setFieldState(mapped[0], "invalid", data.error || "Invalid value.");
+              mapped[1].focus();
+            } else {
+              showToast(data.error || "Registration failed.", "error");
+            }
+            shakeForm(signupForm);
+            return;
+          }
+          finishSuccess(data.user.username);
+        } catch {
+          submitBtn.classList.remove("is-loading");
+          submitBtn.disabled = false;
+          showToast("Unable to reach the Python backend server.", "error");
+        }
+        return;
+      }
+
+      setTimeout(() => {
+        const users = readUsers();
+        const newUser = {
+          username: uEl.value.trim(),
+          gmail: gEl.value.trim().toLowerCase(),
+          phone: `${cEl.value} ${pEl.value.trim()}`,
+          password: pwEl.value,
+          createdAt: new Date().toISOString(),
+        };
+        users.push(newUser);
+        saveUsers(users);
+        finishSuccess(newUser.username);
       }, 480);
     });
   }
@@ -454,7 +546,7 @@
       }
     });
 
-    loginForm.addEventListener("submit", (e) => {
+    loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       hideBanner();
 
@@ -471,6 +563,52 @@
 
       submitBtn.classList.add("is-loading");
       submitBtn.disabled = true;
+
+      const finishLogin = (user, token = null) => {
+        setSession(user, token);
+        loginForm.reset();
+        setFieldState("login-username", "neutral");
+        setFieldState("login-password", "neutral");
+        showToast(`Welcome back, ${user.username}!`);
+        showView("welcome");
+      };
+
+      if (USE_BACKEND) {
+        try {
+          const { ok, data } = await apiRequest("POST", "/api/login", {
+            username: uEl.value.trim(),
+            password: pwEl.value,
+          });
+          submitBtn.classList.remove("is-loading");
+          submitBtn.disabled = false;
+
+          if (!ok) {
+            if (data.field === "username") {
+              setFieldState("login-username", "invalid", data.error || "Account not found.");
+              uEl.focus();
+            } else if (data.field === "password") {
+              setFieldState("login-password", "invalid", data.error || "Incorrect password.");
+              pwEl.focus();
+            }
+            if (banner) {
+              banner.textContent = data.error || "Login failed. Please try again.";
+              banner.hidden = false;
+            }
+            shakeForm(loginForm);
+            return;
+          }
+          finishLogin(data.user, data.token);
+        } catch {
+          submitBtn.classList.remove("is-loading");
+          submitBtn.disabled = false;
+          if (banner) {
+            banner.textContent = "Unable to reach the Python backend server.";
+            banner.hidden = false;
+          }
+          shakeForm(loginForm);
+        }
+        return;
+      }
 
       setTimeout(() => {
         const users = readUsers();
@@ -503,28 +641,40 @@
           return;
         }
 
-        setSession({
+        finishLogin({
           username: match.username,
           gmail: match.gmail,
           phone: match.phone,
         });
-
-        loginForm.reset();
-        setFieldState("login-username", "neutral");
-        setFieldState("login-password", "neutral");
-        showToast(`Welcome back, ${match.username}!`);
-        showView("welcome");
       }, 420);
     });
   }
 
   /* Initial Route */
-  if (isStandaloneLogin) {
-    showView(getSession() ? "welcome" : "login");
-  } else {
-    const initialHash = window.location.hash.replace("#", "");
-    if (getSession()) showView("welcome");
-    else if (initialHash === "login") showView("login");
-    else showView("signup");
+  async function initRoute() {
+    if (USE_BACKEND && getToken()) {
+      try {
+        const { ok, data } = await apiRequest("GET", "/api/me");
+        if (ok && data.user) {
+          setSession(data.user, getToken());
+          showView("welcome");
+          return;
+        }
+        setSession(null);
+      } catch {
+        // Leave user on login/signup if server cannot validate token
+      }
+    }
+
+    if (isStandaloneLogin) {
+      showView(!USE_BACKEND && getSession() ? "welcome" : "login");
+    } else {
+      const initialHash = window.location.hash.replace("#", "");
+      if (!USE_BACKEND && getSession()) showView("welcome");
+      else if (initialHash === "login") showView("login");
+      else showView("signup");
+    }
   }
+
+  initRoute();
 })();
